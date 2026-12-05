@@ -21,6 +21,11 @@ def load_models():
       'Logistic Regression': 'LogisticRegression.pkl',
       'Random Forest': 'RandomForest.pkl',
       'Support Vector Machine': 'SVM.pkl',
+      'XGBoost': 'XGBoost.pkl',
+      'Gradient Boosting': 'GradientBoosting.pkl',
+      'LightGBM': 'LightGBM.pkl',
+      'CatBoost': 'CatBoost.pkl',
+      'Voting Classifier': 'VotingClassifier.pkl',
   }
   for name, filename in model_files.items():
     with open(filename, 'rb') as f:
@@ -35,6 +40,11 @@ algonames = [
     'Logistic Regression',
     'Random Forest',
     'Support Vector Machine',
+    'XGBoost',
+    'Gradient Boosting',
+    'LightGBM',
+    'CatBoost',
+    'Voting Classifier',
 ]
 
 expected_columns = [
@@ -207,16 +217,27 @@ with tab2:
 with tab3:
   data = {
       'Decision Trees': 80.97,
-      'Logistic Regression': 85.86,
-      'Random Forest': 84.23,
       'Support Vector Machine': 84.22,
+      'Random Forest': 84.23,
+      'LightGBM': 84.78,
+      'Logistic Regression': 85.86,
+      'XGBoost': 86.96,
+      'Gradient Boosting': 86.96,
+      'CatBoost': 86.96,
+      'Voting Classifier': 86.96,
   }
   Models = list(data.keys())
   Accuracies = list(data.values())
-  df = pd.DataFrame(
-      list(zip(Models, Accuracies)), columns=['Models', 'Accuracies']
+  df = pd.DataFrame({'Models': Models, 'Accuracies': Accuracies})
+  fig = px.bar(
+      df,
+      x='Models',
+      y='Accuracies',
+      text='Accuracies',
+      category_orders={'Models': Models},
   )
-  fig = px.bar(df, y='Accuracies', x='Models')
+  fig.update_traces(texttemplate='%{text:.2f}%', textposition='outside')
+  fig.update_layout(yaxis_range=[75, 90])
   st.plotly_chart(fig)
 
 
