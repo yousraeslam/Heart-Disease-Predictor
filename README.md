@@ -2,6 +2,19 @@
 
 An interactive **Streamlit** web application for predicting the presence of heart disease using **9 machine learning models** on both single patient records and bulk CSV uploads, accompanied by data preprocessing, exploratory analysis, and model training workflows.
 
+## 🚀 Live Demo & Deployment
+
+The interactive web application is deployed on Streamlit Community Cloud:
+
+- **Live App:** [Heart Disease Predictor App](https://heart-disease-yousra.streamlit.app/)
+
+### App Features
+- **Single-Patient Prediction (`Predict`):** Enter the 11 clinical features interactively for instant cardiovascular risk assessment.
+- **Batch Prediction (`Bulk Predict`):** Upload a CSV file adhering to the 11-feature schema (with `NaN`/missing value validation) to score multiple records at once.
+- **Model Information:** View model details, feature encodings, and evaluation context.
+
+*Developed by **Eng. Yousra Elmaandy**.*
+
 ## 📋 Table of Contents 🧭
 
 * [Overview](#-overview)
